@@ -33,6 +33,77 @@
 
 
             #endregion
+
+
+            #region Part 02 : Practical
+
+            DeliveryCenter center = new DeliveryCenter();
+            Console.WriteLine("Enter Delivery Center Name");
+            center.CenterName = Console.ReadLine();
+
+            DeliveryAddress address = new DeliveryAddress();
+            Console.WriteLine("Enter Building Number");
+            address.BuildingNumber = int.Parse(Console.ReadLine());
+            Console.WriteLine("Enter Street");
+            address.Street = Console.ReadLine();
+            Console.WriteLine("Enter City");
+            address.City = Console.ReadLine();
+
+            // Standard Shipment
+            Console.WriteLine("Enter Standard Shipment Tracking Code");
+            string stdCode = Console.ReadLine();
+            Console.WriteLine("Enter Standard Shipment Description");
+            string stdDesc = Console.ReadLine();
+            Console.WriteLine("Enter Standard Shipment Weight");
+            decimal stdWeight = decimal.Parse(Console.ReadLine());
+            Console.WriteLine("Enter Standard Shipment Cost");
+            decimal stdCost = decimal.Parse(Console.ReadLine());
+            StandardShipment standardShipment = new StandardShipment(stdCode, stdDesc, stdWeight, stdCost, address);
+
+            // Express Shipment
+            Console.WriteLine("Enter Express Shipment Tracking Code");
+            string expCode = Console.ReadLine();
+            Console.WriteLine("Enter Express Shipment Description");
+            string expDesc = Console.ReadLine();
+            Console.WriteLine("Enter Express Shipment Weight");
+            decimal expWeight = decimal.Parse(Console.ReadLine());
+            Console.WriteLine("Enter Express Shipment Cost");
+            decimal expCost = decimal.Parse(Console.ReadLine());
+            Console.WriteLine("Enter Express Shipment Extra Fee");
+            decimal expFee = decimal.Parse(Console.ReadLine());
+            ExpressShipment expressShipment = new ExpressShipment(expCode, expDesc, expWeight, expCost, address, expFee);
+
+            // International Shipment
+            Console.WriteLine("Enter International Shipment Tracking Code");
+            string intlCode = Console.ReadLine();
+            Console.WriteLine("Enter International Shipment Description");
+            string intlDesc = Console.ReadLine();
+            Console.WriteLine("Enter International Shipment Weight");
+            decimal intlWeight = decimal.Parse(Console.ReadLine());
+            Console.WriteLine("Enter International Shipment Cost");
+            decimal intlCost = decimal.Parse(Console.ReadLine());
+            Console.WriteLine("Enter Destination Country");
+            string intlCountry = Console.ReadLine();
+            Console.WriteLine("Enter Customs Fee");
+            decimal intlCustoms = decimal.Parse(Console.ReadLine());
+            InternationalShipment internationalShipment = new InternationalShipment(intlCode, intlDesc, intlWeight, intlCost, address, intlCountry, intlCustoms);
+
+            bool add = center.AddShipment(standardShipment);
+            add = center.AddShipment(expressShipment);
+            add = center.AddShipment(internationalShipment);
+
+            Console.Clear();
+
+            center.PrintAllShipment();
+
+            Console.WriteLine("--------------------------------------------");
+
+            Console.WriteLine("Enter Tracking Code to Remove");
+            string codeToRemove = Console.ReadLine();
+            center.RemoveShipment(codeToRemove);
+
+            center.PrintAllShipment();
+            #endregion
         }
     }
 }

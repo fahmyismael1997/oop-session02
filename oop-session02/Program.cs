@@ -17,6 +17,20 @@
             //b-becuase class can implement 4 concept of OOP  
             #endregion
 
+            #region Question 2
+            /*a) Which class is the parent class? //Shipment is a parent class
+             * 
+              b) Which class is the child class? //ExpressShipment is child class
+
+              c) What members are inherited by ExpressShipment? //Tracking code 
+
+              d) Why is inheritance better than duplicating the same code in multiple classes?
+               --Because it is easy to maintain, and you can control who accesses the members 
+            
+             */
+
+            #endregion
+
 
             #endregion
         }
